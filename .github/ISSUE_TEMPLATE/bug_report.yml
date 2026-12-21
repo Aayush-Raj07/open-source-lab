@@ -1,0 +1,28 @@
+name: Mistake in the lab
+description: Something in the lab itself is wrong, such as a test, the bot, or a task page.
+title: "[Lab bug] "
+labels: ["lab bug"]
+body:
+  - type: input
+    id: where
+    attributes:
+      label: Which file or page?
+      placeholder: tasks/02-how-git-names-files.md
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What is wrong?
+      description: Show what you expected and what you got. If a test is wrong, show the real Git command that proves it.
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before you send it
+      options:
+        - label: I searched the open issues, and nobody has reported this yet.
+          required: true
+        - label: This is not a question about my own code. (Use the question form for that.)
+          required: true

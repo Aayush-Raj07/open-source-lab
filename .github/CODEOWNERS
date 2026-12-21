@@ -1,0 +1,7 @@
+# Changes to the lab itself need a review from the maintainer.
+# Student folders under submissions/ have no code owner, so a TA can review them.
+/.github/   @mishrsoumitra
+/tests/     @mishrsoumitra
+/tools/     @mishrsoumitra
+/starter/   @mishrsoumitra
+/tasks/     @mishrsoumitra

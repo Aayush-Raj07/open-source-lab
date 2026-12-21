@@ -1,0 +1,58 @@
+# The bot that checks every pull request to this lab.
+#
+# How it stays safe with pull requests from forks:
+#   * It runs on `pull_request`, not `pull_request_target`. GitHub gives a fork's
+#     pull request a read-only token and no secrets.
+#   * The checks and tests come from `main` (the `lab` folder), never from the
+#     pull request (the `pr` folder). Changing tools/ or tests/ in a pull request
+#     doesn't change how that pull request is judged.
+#   * A pull request CAN change this workflow file, and GitHub runs the changed
+#     copy for that pull request. That's why .github/ is in CODEOWNERS: nothing
+#     that touches it can be merged without the maintainer's review.
+#   * The pull request description is passed in an environment variable, never
+#     pasted into the shell command, so text in it can't run as a command.
+name: Lab checks
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lab-checks-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Get the lab's own checks from main
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: lab
+          persist-credentials: false
+
+      - name: Get the pull request
+        uses: actions/checkout@v6
+        with:
+          path: pr
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Run the lab checks
+        env:
+          PR_BODY: ${{ github.event.pull_request.body }}
+          PR_AUTHOR: ${{ github.event.pull_request.user.login }}
+          PR_ASSOCIATION: ${{ github.event.pull_request.author_association }}
+          PR_HEAD_REF: ${{ github.event.pull_request.head.ref }}
+        run: python lab/tools/check_pr.py --repo pr --user "$PR_AUTHOR" --association "$PR_ASSOCIATION"

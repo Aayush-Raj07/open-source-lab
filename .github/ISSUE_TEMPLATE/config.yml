@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Read the lab first
+    url: https://github.com/mishrsoumitra/open-source-lab#readme
+    about: Most questions are answered in the README and the task pages.

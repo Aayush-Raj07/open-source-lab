@@ -1,0 +1,39 @@
+name: Question about the lab
+description: You are stuck on a step, and the README and the task page didn't help.
+title: "[Question] "
+labels: ["question"]
+body:
+  - type: dropdown
+    id: task
+    attributes:
+      label: Which task are you on?
+      options:
+        - Setting up (fork, clone, branch)
+        - Task 1
+        - Task 2
+        - Task 3
+    validations:
+      required: true
+  - type: textarea
+    id: tried
+    attributes:
+      label: What did you try?
+      description: Paste the exact commands you ran.
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: happened
+    attributes:
+      label: What happened?
+      description: Paste the exact output or error message. A screenshot of text is hard to search, so paste the text.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: searched
+    attributes:
+      label: What did you check before asking?
+      description: For example, the README section you read, or an existing issue you looked at.
+    validations:
+      required: true
